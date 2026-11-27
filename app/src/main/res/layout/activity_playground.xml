@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    xmlns:tools="http://schemas.android.com/tools"
     tools:context=".PlaygroundActivity">
 
     <!-- Étape 1 — options (CheckBox) : chaque case se coche à part -->
@@ -181,76 +181,94 @@
     <!--        android:layout_height="wrap_content"-->
     <!--        android:textSize="22sp" />-->
     <!-- Étape 7 — barre d'action contextuelle : appui long sur la réservation -->
-<!--    <TextView-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Appui long sur la réservation :"-->
-<!--        android:textSize="20sp" />-->
+    <!--    <TextView-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:text="Appui long sur la réservation :"-->
+    <!--        android:textSize="20sp" />-->
 
-<!--    <TextView-->
-<!--        android:id="@+id/txtResa"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginTop="16dp"-->
-<!--        android:background="#E8F5E9"-->
-<!--        android:padding="16dp"-->
-<!--        android:text="Réservation · Hayat · Poste 5 · 15 h"-->
-<!--        android:textSize="22sp" />-->
+    <!--    <TextView-->
+    <!--        android:id="@+id/txtResa"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_marginTop="16dp"-->
+    <!--        android:background="#E8F5E9"-->
+    <!--        android:padding="16dp"-->
+    <!--        android:text="Réservation · Hayat · Poste 5 · 15 h"-->
+    <!--        android:textSize="22sp" />-->
 
-<!--    <TextView-->
-<!--        android:id="@+id/txtAction"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:textSize="22sp" />-->
+    <!--    <TextView-->
+    <!--        android:id="@+id/txtAction"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:textSize="22sp" />-->
 
-<!--    fin etape 07-->
+    <!--    fin etape 07-->
 
     <!-- Étape 8 — menu pop-up : un bouton « 3 points » à côté du poste 7 -->
-<!--    <LinearLayout-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:background="#E8F5E9"-->
-<!--        android:gravity="center_vertical"-->
-<!--        android:orientation="horizontal">-->
+    <!--    <LinearLayout-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:background="#E8F5E9"-->
+    <!--        android:gravity="center_vertical"-->
+    <!--        android:orientation="horizontal">-->
 
-<!--        <TextView-->
-<!--            android:layout_width="0dp"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_weight="1"-->
-<!--            android:padding="16dp"-->
-<!--            android:text="Poste 7 · Mehdi"-->
-<!--            android:textSize="22sp" />-->
+    <!--        <TextView-->
+    <!--            android:layout_width="0dp"-->
+    <!--            android:layout_height="wrap_content"-->
+    <!--            android:layout_weight="1"-->
+    <!--            android:padding="16dp"-->
+    <!--            android:text="Poste 7 · Mehdi"-->
+    <!--            android:textSize="22sp" />-->
 
-<!--        <ImageButton-->
-<!--            android:id="@+id/btnPlus"-->
-<!--            android:layout_width="56dp"-->
-<!--            android:layout_height="56dp"-->
-<!--            android:background="@android:color/transparent"-->
-<!--            android:contentDescription="Plus d'actions"-->
-<!--            android:src="@drawable/s02_ic_plus" />-->
-<!--    </LinearLayout>-->
+    <!--        <ImageButton-->
+    <!--            android:id="@+id/btnPlus"-->
+    <!--            android:layout_width="56dp"-->
+    <!--            android:layout_height="56dp"-->
+    <!--            android:background="@android:color/transparent"-->
+    <!--            android:contentDescription="Plus d'actions"-->
+    <!--            android:src="@drawable/s02_ic_plus" />-->
+    <!--    </LinearLayout>-->
 
-<!--    <TextView-->
-<!--        android:id="@+id/txtPopup"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:textSize="22sp" />-->
+    <!--    <TextView-->
+    <!--        android:id="@+id/txtPopup"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:textSize="22sp" />-->
 
-<!--    Etape 09 : AlertDialog-->
+    <!--    Etape 09 : AlertDialog-->
+
+    <!--    <Button-->
+    <!--        android:id="@+id/btnLiberer"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:text="Liberer le poste 3"-->
+    <!--        android:textSize="22sp"/>-->
+    <!--    <TextView-->
+    <!--            android:id="@+id/txtDialogue"-->
+    <!--            android:layout_width="wrap_content"-->
+    <!--            android:layout_height="wrap_content"-->
+    <!--        android:text="Poste 3: Occupé (Yassine)"-->
+    <!--            android:textSize="22sp" />-->
+
+    <!--    fin etape 09-->
+
+    <!--    etape 10: Date Picker Dialogue-->
+
 
     <Button
-        android:id="@+id/btnLiberer"
+        android:id="@+id/btnDate"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Liberer le poste 3"
-        android:textSize="22sp"/>
-    <TextView
-            android:id="@+id/txtDialogue"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-        android:text="Poste 3: Occupé (Yassine)"
-            android:textSize="22sp" />
+        android:text="Choisir une date"
+        android:textSize="22sp" />
 
+    <TextView
+        android:id="@+id/txtDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Date : date non choisie !"
+        android:textSize="22sp" />
 
 
 </LinearLayout>

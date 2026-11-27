@@ -1,10 +1,11 @@
 package ma.ofppt.ista.alamal
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Calendar
 
 // MODE COURS (Playground) : écran VIDE pour tester en direct les exemples montrés en cours.
 // Écrivez le layout dans res/layout/activity_playground.xml et le code Kotlin ci-dessous, dans onCreate.
@@ -151,29 +152,49 @@ class PlaygroundActivity : AppCompatActivity() {
 //        }
         // fin etape 08
         // etape 09 Alert Dialogue
-        val btn = findViewById<Button>(R.id.btnLiberer)
-        val txtBtn = findViewById<TextView>(R.id.txtDialogue)
+//        val btn = findViewById<Button>(R.id.btnLiberer)
+//        val txtBtn = findViewById<TextView>(R.id.txtDialogue)
+//
+//        btn.setOnClickListener {
+//            val txtDialogue = AlertDialog.Builder(this)
+//            // apres la click du button on doit afficher un dialogue d'alert
+//            // titre : Liberer le poste 3 ?
+//            txtDialogue.setTitle("Liberer le poste 3 ?")
+//            // message : La session de Yassine sera férmée.
+//            txtDialogue.setMessage("La sessions de Yassine sera férmée.")
+//            // oui (confirmer), non (annuler), plus tard (action neutre).
+//            txtDialogue.setPositiveButton("Oui") { _, _ ->
+//                txtBtn.text = "Poste 3 Libre !!"
+//            }
+//            txtDialogue.setNegativeButton("Non") { _, _ ->
+//                txtBtn.text = "Poste 3 est toujours occupé !!"
+//            }
+//            txtDialogue.setNeutralButton("Plus tard") { _, _ ->
+//                txtBtn.text = "Poste 3 est toujours occupé : Rien nest specifié !!"
+//            }
+//            txtDialogue.show()
+//            true
+//        }
+//        fin etape 09
 
-        btn.setOnClickListener {
-            val txtDialogue = AlertDialog.Builder(this)
-            // apres la click du button on doit afficher un dialogue d'alert
-            // titre : Liberer le poste 3 ?
-            txtDialogue.setTitle("Liberer le poste 3 ?")
-            // message : La session de Yassine sera férmée.
-            txtDialogue.setMessage("La sessions de Yassine sera férmée.")
-            // oui (confirmer), non (annuler), plus tard (action neutre).
-            txtDialogue.setPositiveButton("Oui") { _, _ ->
-                txtBtn.text = "Poste 3 Libre !!"
-            }
-            txtDialogue.setNegativeButton("Non") { _, _ ->
-                txtBtn.text = "Poste 3 est toujours occupé !!"
-            }
-            txtDialogue.setNeutralButton("Plus tard") { _, _ ->
-                txtBtn.text = "Poste 3 est toujours occupé : Rien nest specifié !!"
-            }
-            txtDialogue.show()
-            true
+        val btnDate = findViewById<Button>(R.id.btnDate)
+        val txtDate = findViewById<TextView>(R.id.txtDate)
+
+        btnDate.setOnClickListener {
+
+            // Calendar : jour / mois / l'annee
+            val cal = Calendar.getInstance()
+            val year = cal.get(Calendar.YEAR)
+            val month = cal.get(Calendar.MONTH)
+            val jour = cal.get(Calendar.DAY_OF_MONTH)
+
+            val dialogue = DatePickerDialog(this, { _, selYear, selMonth, selDay ->
+                txtDate.text = "$selYear - ${selMonth + 1} - $selDay"
+
+            }, year, month, jour)
+            dialogue.show()
         }
+
 
     }
 
