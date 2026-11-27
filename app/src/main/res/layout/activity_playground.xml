@@ -4,7 +4,9 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".PlaygroundActivity">
 
     <!-- Étape 1 — options (CheckBox) : chaque case se coche à part -->
     <!--    <TextView-->
@@ -204,35 +206,51 @@
 <!--    fin etape 07-->
 
     <!-- Étape 8 — menu pop-up : un bouton « 3 points » à côté du poste 7 -->
-    <LinearLayout
+<!--    <LinearLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:background="#E8F5E9"-->
+<!--        android:gravity="center_vertical"-->
+<!--        android:orientation="horizontal">-->
+
+<!--        <TextView-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_weight="1"-->
+<!--            android:padding="16dp"-->
+<!--            android:text="Poste 7 · Mehdi"-->
+<!--            android:textSize="22sp" />-->
+
+<!--        <ImageButton-->
+<!--            android:id="@+id/btnPlus"-->
+<!--            android:layout_width="56dp"-->
+<!--            android:layout_height="56dp"-->
+<!--            android:background="@android:color/transparent"-->
+<!--            android:contentDescription="Plus d'actions"-->
+<!--            android:src="@drawable/s02_ic_plus" />-->
+<!--    </LinearLayout>-->
+
+<!--    <TextView-->
+<!--        android:id="@+id/txtPopup"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:textSize="22sp" />-->
+
+<!--    Etape 09 : AlertDialog-->
+
+    <Button
+        android:id="@+id/btnLiberer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#E8F5E9"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <TextView
-            android:layout_width="0dp"
+        android:text="Liberer le poste 3"
+        android:textSize="22sp"/>
+    <TextView
+            android:id="@+id/txtDialogue"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:padding="16dp"
-            android:text="Poste 7 · Mehdi"
+        android:text="Poste 3: Occupé (Yassine)"
             android:textSize="22sp" />
 
-        <ImageButton
-            android:id="@+id/btnPlus"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:background="@android:color/transparent"
-            android:contentDescription="Plus d'actions"
-            android:src="@drawable/s02_ic_plus" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/txtPopup"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="22sp" />
 
 
 </LinearLayout>

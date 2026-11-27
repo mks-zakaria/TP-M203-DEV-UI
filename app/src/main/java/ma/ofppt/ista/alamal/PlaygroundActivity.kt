@@ -1,16 +1,10 @@
 package ma.ofppt.ista.alamal
 
 import android.os.Bundle
-
-import android.view.ContextMenu
-import android.view.Menu
-import android.view.MenuItem
-import android.view.View
-import android.widget.ImageButton
-import android.widget.PopupMenu
+import android.widget.Button
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.view.ActionMode
 
 // MODE COURS (Playground) : écran VIDE pour tester en direct les exemples montrés en cours.
 // Écrivez le layout dans res/layout/activity_playground.xml et le code Kotlin ci-dessous, dans onCreate.
@@ -123,8 +117,8 @@ class PlaygroundActivity : AppCompatActivity() {
 //        val a = findViewById<TextView>(R.id.txtPoste3)
 //        registerForContextMenu(a)
         // fin de menu contextuell
-            // casting entre les type de base + cree
-           // types de casting
+        // casting entre les type de base + cree
+        // types de casting
         // etape 07 menu daction + context
 
         // etape 07
@@ -137,24 +131,49 @@ class PlaygroundActivity : AppCompatActivity() {
 //
 //        }
 
-        val imgButton = findViewById<ImageButton>(R.id.btnPlus)
-        val txtPopUp = findViewById<TextView>(R.id.txtPopup)
+        // etape 08 : le menu popup
+//        val imgButton = findViewById<ImageButton>(R.id.btnPlus)
+//        val txtPopUp = findViewById<TextView>(R.id.txtPopup)
+//
+//        imgButton.setOnClickListener {
+//
+//            val btnPop = PopupMenu(this,imgButton)
+//            btnPop.menuInflater.inflate(R.menu.s02_menu_popup, btnPop.menu)
+//
+//            btnPop.setOnMenuItemClickListener { item ->
+//                when(item.itemId){
+//                    R.id.popup_message -> txtPopUp.text = "Message envoyée"
+//                    R.id.popup_ticket -> txtPopUp.text = "ticket imprimé"
+//                }
+//                true
+//            }
+//            btnPop.show()
+//        }
+        // fin etape 08
+        // etape 09 Alert Dialogue
+        val btn = findViewById<Button>(R.id.btnLiberer)
+        val txtBtn = findViewById<TextView>(R.id.txtDialogue)
 
-        imgButton.setOnClickListener {
-
-            val btnPop = PopupMenu(this,imgButton)
-            btnPop.menuInflater.inflate(R.menu.s02_menu_popup, btnPop.menu)
-
-            btnPop.setOnMenuItemClickListener { item ->
-                when(item.itemId){
-                    R.id.popup_message -> txtPopUp.text = "Message envoyée"
-                    R.id.popup_ticket -> txtPopUp.text = "ticket imprimé"
-                }
-                true
+        btn.setOnClickListener {
+            val txtDialogue = AlertDialog.Builder(this)
+            // apres la click du button on doit afficher un dialogue d'alert
+            // titre : Liberer le poste 3 ?
+            txtDialogue.setTitle("Liberer le poste 3 ?")
+            // message : La session de Yassine sera férmée.
+            txtDialogue.setMessage("La sessions de Yassine sera férmée.")
+            // oui (confirmer), non (annuler), plus tard (action neutre).
+            txtDialogue.setPositiveButton("Oui") { _, _ ->
+                txtBtn.text = "Poste 3 Libre !!"
             }
-            btnPop.show()
+            txtDialogue.setNegativeButton("Non") { _, _ ->
+                txtBtn.text = "Poste 3 est toujours occupé !!"
+            }
+            txtDialogue.setNeutralButton("Plus tard") { _, _ ->
+                txtBtn.text = "Poste 3 est toujours occupé : Rien nest specifié !!"
+            }
+            txtDialogue.show()
+            true
         }
-
 
     }
 
