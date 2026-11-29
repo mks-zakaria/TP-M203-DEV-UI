@@ -254,17 +254,32 @@
     <!--    fin etape 09-->
 
     <!--    etape 10: Date Picker Dialogue-->
+<!--    <Button-->
+<!--        android:id="@+id/btnDate"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Choisir une date"-->
+<!--        android:textSize="22sp" />-->
+
+<!--    <TextView-->
+<!--        android:id="@+id/txtDate"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Date : date non choisie !"-->
+<!--        android:textSize="22sp" />-->
+<!--    fin etape 10-->
 
 
+<!--    etape 11-->
     <Button
-        android:id="@+id/btnDate"
+        android:id="@+id/btnHeure"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Choisir une date"
         android:textSize="22sp" />
 
     <TextView
-        android:id="@+id/txtDate"
+        android:id="@+id/txtheure"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Date : date non choisie !"

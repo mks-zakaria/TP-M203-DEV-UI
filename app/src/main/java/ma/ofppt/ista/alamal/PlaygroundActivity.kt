@@ -1,10 +1,14 @@
 package ma.ofppt.ista.alamal
 
 import android.app.DatePickerDialog
+import android.app.Dialog
+import android.app.TimePickerDialog
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import android.widget.TimePicker
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.DialogFragment
 import java.util.Calendar
 
 // MODE COURS (Playground) : écran VIDE pour tester en direct les exemples montrés en cours.
@@ -177,24 +181,35 @@ class PlaygroundActivity : AppCompatActivity() {
 //        }
 //        fin etape 09
 
-        val btnDate = findViewById<Button>(R.id.btnDate)
-        val txtDate = findViewById<TextView>(R.id.txtDate)
+        // etape 10 : DatePickerDialog
 
-        btnDate.setOnClickListener {
+//        val btnDate = findViewById<Button>(R.id.btnDate)
+//        val txtDate = findViewById<TextView>(R.id.txtDate)
+//
+//        btnDate.setOnClickListener {
+//
+//            // Calendar : jour / mois / l'annee
+//            val cal = Calendar.getInstance()
+//            val year = cal.get(Calendar.YEAR)
+//            val month = cal.get(Calendar.MONTH)
+//            val jour = cal.get(Calendar.DAY_OF_MONTH)
+//
+//            val dialogue = DatePickerDialog(this, { _, selYear, selMonth, selDay ->
+//                txtDate.text = "$selYear - ${selMonth + 1} - $selDay"
+//
+//            }, year, month, jour)
+//            dialogue.show()
+//        }
 
-            // Calendar : jour / mois / l'annee
-            val cal = Calendar.getInstance()
-            val year = cal.get(Calendar.YEAR)
-            val month = cal.get(Calendar.MONTH)
-            val jour = cal.get(Calendar.DAY_OF_MONTH)
+        // fin etape 10
 
-            val dialogue = DatePickerDialog(this, { _, selYear, selMonth, selDay ->
-                txtDate.text = "$selYear - ${selMonth + 1} - $selDay"
+        // etape 11 : DialogFragment (pour choisir une heure)
 
-            }, year, month, jour)
-            dialogue.show()
+                val btnHeure = findViewById<Button>(R.id.btnHeure)
+
+        btnHeure.setOnClickListener {
+                HeurPickerFragment().show(supportFragmentManager, "heure")
         }
-
 
     }
 
@@ -241,6 +256,10 @@ class PlaygroundActivity : AppCompatActivity() {
 //        return true
 //    }
     // fin de menu contextuelle
+    fun afficherHeure(h: Int, m: Int){
+        val txtHeure = findViewById<TextView>(R.id.txtheure)
+            txtHeure.text = "Heure: $h : $m"
+    }
 }
 
 // etape 07
@@ -277,3 +296,22 @@ class PlaygroundActivity : AppCompatActivity() {
 //}
 
 // fin etape 07
+
+
+// etape 11 : fragment
+class HeurPickerFragment: TimePickerDialog.OnTimeSetListener, DialogFragment() {
+    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
+       val cal = Calendar.getInstance()
+        val heure = cal.get(Calendar.HOUR_OF_DAY)
+        val minutes = cal.get(Calendar.MINUTE)
+        return TimePickerDialog(requireContext(), this, heure, minutes, true)
+    }
+    override fun onTimeSet(
+        view: TimePicker?,
+        hourOfDay: Int,
+        minute: Int
+    ) {
+        val activite = requireActivity() as PlaygroundActivity
+        activite.afficherHeure(hourOfDay, minute)
+    }
+}
