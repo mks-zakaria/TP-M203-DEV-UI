@@ -7,35 +7,38 @@
     android:orientation="vertical"
     tools:context=".PlaygroundActivity">
 
-    <!-- Étape 8 — quelle vue a le focus ? -->
+    <!-- Étape 9 — requestFocus() : client déjà connu -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Fiche client"
+        android:text="Client déjà connu"
         android:textSize="24sp"
         android:textStyle="bold" />
 
     <EditText
-        android:id="@+id/edtNomFocus"
+        android:id="@+id/edtNomConnu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Nom complet"
         android:inputType="textPersonName"
+        android:text="Hayat Alaoui"
         android:textSize="22sp" />
 
     <EditText
-        android:id="@+id/edtTelFocus"
+        android:id="@+id/edtTelConnu"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Téléphone"
+        android:hint="Nouveau téléphone"
         android:inputType="phone"
         android:textSize="22sp" />
 
     <TextView
-        android:id="@+id/txtFocus"
+        android:id="@+id/txtInfo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Touchez un champ"
+        android:focusable="false"
+        android:text="Seul le téléphone a changé"
         android:textSize="22sp" />
+
 
 </LinearLayout>

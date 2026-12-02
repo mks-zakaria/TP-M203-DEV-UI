@@ -17,29 +17,10 @@ class PlaygroundActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playground)
 
-        val edtTraitementNom = findViewById<EditText>(R.id.edtNomFocus)
-        val edtTraitementTel = findViewById<EditText>(R.id.edtTelFocus)
-        val txtFocus = findViewById<TextView>(R.id.txtFocus)
-        val insA = a(txtFocus)
-        edtTraitementNom.onFocusChangeListener = insA
-        edtTraitementTel.onFocusChangeListener = insA
+        val nom = findViewById<EditText>(R.id.edtNomConnu)
+        val tel = findViewById<EditText>(R.id.edtTelConnu)
+        val txt = findViewById<TextView>(R.id.txtInfo)
+        txt.text = "Edt du nom : ${nom.isFocusable}" +
+                "\n\"txt dinfo  : ${txt.isFocusable}\n"
     }
 }
-
-class a(val txtFocus: TextView) : View.OnFocusChangeListener {
-    override fun onFocusChange(v: View?, hasFocus: Boolean) {
-        if (hasFocus) {
-            val champsClickee = v as EditText
-            txtFocus.text = "Focus sure: " + v?.hint
-            v?.setBackgroundColor(Color.parseColor("#FFF3CD"))
-        } else {
-            v?.setBackgroundColor(Color.TRANSPARENT)
-        }
-    }
-
-}
-// comment lire le focus dun element
-// changer la couleur darrier plan de lelement
-// en focus en jaune :"#FFF3CD"
-// et lelement iddle doit avoire un arriere
-// plan transparent .
