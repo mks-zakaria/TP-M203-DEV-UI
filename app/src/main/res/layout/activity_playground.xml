@@ -8,31 +8,34 @@
     android:orientation="vertical"
     tools:context=".PlaygroundActivity">
 
+    <!-- Étape 8 — quelle vue a le focus ? -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Fiche de client"
+        android:text="Fiche client"
         android:textSize="24sp"
         android:textStyle="bold" />
 
     <EditText
-        android:id="@+id/edtClick"
+        android:id="@+id/edtNomFocus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nom du client"
+        android:hint="Nom complet"
+        android:inputType="textPersonName"
         android:textSize="22sp" />
 
-    <Button
-        android:id="@+id/btnClick"
+    <EditText
+        android:id="@+id/edtTelFocus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Fiche de client"
+        android:hint="Téléphone"
+        android:inputType="phone"
         android:textSize="22sp" />
 
     <TextView
-        android:id="@+id/txtClick"
+        android:id="@+id/txtFocus"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="Touchez un champ"
         android:textSize="22sp" />
-
 </LinearLayout>
