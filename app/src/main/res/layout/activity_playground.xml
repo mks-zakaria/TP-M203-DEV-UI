@@ -7,35 +7,41 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".PlaygroundActivity">
-
-    <!-- Étape 8 — quelle vue a le focus ? -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Fiche client"
+        android:text="Inscription rapide"
         android:textSize="24sp"
         android:textStyle="bold" />
-
     <EditText
-        android:id="@+id/edtNomFocus"
+        android:id="@+id/edtNomRapide"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Nom complet"
+        android:imeOptions="actionNext"
         android:inputType="textPersonName"
+        android:nextFocusDown="@id/edtTelRapide"
+        android:nextFocusForward="@id/edtTelRapide"
+        android:textSize="22sp" />
+    <EditText
+        android:id="@+id/edtMailRapide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="E-mail (facultatif)"
+        android:inputType="textEmailAddress"
         android:textSize="22sp" />
 
     <EditText
-        android:id="@+id/edtTelFocus"
+        android:id="@+id/edtTelRapide"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Téléphone"
         android:inputType="phone"
         android:textSize="22sp" />
-
     <TextView
-        android:id="@+id/txtFocus"
+        android:id="@+id/txtOrdre"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Touchez un champ"
         android:textSize="22sp" />
+
 </LinearLayout>

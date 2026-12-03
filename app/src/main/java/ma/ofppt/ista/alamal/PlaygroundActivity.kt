@@ -18,22 +18,10 @@ class PlaygroundActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playground)
-        val nom = findViewById<EditText>(R.id.edtNomFocus)
-        val tel = findViewById<EditText>(R.id.edtTelFocus)
-        val txtFocus = findViewById<TextView>(R.id.txtFocus)
-        val tmp = ecouteurFocus(txtFocus)
-        nom.onFocusChangeListener = tmp
-        tel.onFocusChangeListener = tmp
+
     }
-}
-class ecouteurFocus(val txtFocus: TextView) : View.OnFocusChangeListener {
-    override fun onFocusChange(v: View?, hasFocus: Boolean) {
-        if (hasFocus) {
-            v?.setBackgroundColor(Color.parseColor("#FFF3CD"))
-            val champsSelectionnee = v as EditText
-            txtFocus.text = "champ selectionneé: ${v.hint}"
-        }
-        else
-            v?.setBackgroundColor(Color.TRANSPARENT)
-    }
+
+
+
+
 }
