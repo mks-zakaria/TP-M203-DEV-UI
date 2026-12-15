@@ -30,6 +30,10 @@
             android:name=".PlaygroundActivity"
             android:exported="true"
             android:label="@string/label_cours">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
 
         </activity>
 
@@ -38,10 +42,7 @@
             android:name=".TpActivity"
             android:exported="true"
             android:label="@string/label_tp">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+
             <!-- (le bloc intent-filter MAIN / LAUNCHER se colle ici) -->
         </activity>
 

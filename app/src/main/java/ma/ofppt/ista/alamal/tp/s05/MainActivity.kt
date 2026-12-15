@@ -1,6 +1,10 @@
 package ma.ofppt.ista.alamal.tp.s05
 
 import android.os.Bundle
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import ma.ofppt.ista.alamal.R
 
@@ -9,5 +13,8 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.tp05_activity_main)
+
+
+
     }
 }
