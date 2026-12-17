@@ -45,6 +45,10 @@
 
             <!-- (le bloc intent-filter MAIN / LAUNCHER se colle ici) -->
         </activity>
+        
+        <activity
+            android:name=".DetailPosteActivity"
+            android:label="Détail de poste"/>
 
 
         <!-- ═════════════ TP : un écran vide par écran à réaliser (tp/sNN) ═════════════ -->
