@@ -9,22 +9,9 @@
     android:orientation="vertical"
     tools:context=".PlaygroundActivity">
 
-    <!-- Étape 2 — un nom et un bouton qui ouvre l'écran « Détail du poste » -->
-    <!-- NOUVEAU inputType="textPersonName" : clavier adapté à la saisie d'un nom -->
-    <EditText
-        android:id="@+id/saisieClient"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/liste_poste"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Nom du client"
-        android:inputType="textPersonName"
-        android:textSize="20sp" />
-
-    <Button
-        android:id="@+id/btnDetail"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="Réserver le poste 5 →" />
-
+        android:layout_height="match_parent"/>
 
 </LinearLayout>
