@@ -12,6 +12,7 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -26,14 +27,13 @@ class PlaygroundActivity : AppCompatActivity() {
         setContentView(R.layout.activity_playground)
 
         val postes = mutableListOf<String>()
-        for (i in 1..40000){
+        for (i in 1..40){
             postes.add("Poste $i")
         }
 
         val liste = findViewById<RecyclerView>(R.id.liste_poste)
         liste.layoutManager = LinearLayoutManager(this)
-        liste.adapter = PosteAdapter(postes)
-
+        liste.adapter = PosteRichAdapter(genererPosteListe())
     }
 }
 
@@ -76,5 +76,44 @@ class PosteAdapter(val lstPoste: List<String>) : RecyclerView.Adapter<PosteAdapt
 
         val nom : TextView = ligne.findViewById(R.id.nom)
 
+    }
+}
+
+class PosteRichAdapter(val postes: List<Poste>): RecyclerView.Adapter<PosteRichAdapter.PosteViewHolder>(){
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): PosteViewHolder {
+        val ligne  = LayoutInflater.from(parent.context).inflate(R.layout.s11_item_poste_riche, parent, false)
+        val holder = PosteViewHolder(ligne)
+        ligne.setOnClickListener {
+            val poste = postes[holder.bindingAdapterPosition]
+            Toast.makeText(parent.context, "Poste: ${poste.nom} Résérvé !!", Toast.LENGTH_LONG).show()
+        }
+        return holder
+    }
+
+    override fun onBindViewHolder(
+        holder: PosteViewHolder,
+        position: Int
+    ) {
+        val p = postes[position]
+
+        var etat = "occupé"
+        holder.texte.setTextColor(Color.GRAY)
+        if (p.libre){
+            etat = "libre"
+            holder.texte.setTextColor(Color.GREEN)
+        }
+        holder.texte.text = "${p.nom} - ${p.type} - ${p.prix} - $etat"
+    }
+
+    override fun getItemCount(): Int {
+        return postes.size
+    }
+
+
+    class PosteViewHolder(val ligne: View) : RecyclerView.ViewHolder(ligne){
+        val texte : TextView = ligne.findViewById(R.id.texte)
     }
 }
