@@ -11,13 +11,23 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.adapter.FragmentStateAdapter
+import androidx.viewpager2.widget.ViewPager2
 import com.bumptech.glide.disklrucache.DiskLruCache
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.navigation.NavigationView
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -30,46 +40,21 @@ class PlaygroundActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(R.style.s15_Theme_AlAmalS15_SansBarre)
+        setTheme(R.style.s19_Theme_AlAmalS19_NoActionBar)
         setContentView(R.layout.activity_playground)
+        val barre = findViewById<MaterialToolbar>(R.id.barre)
+        setSupportActionBar(barre)
+        val tiroir = findViewById<DrawerLayout>(R.id.tiroir)
 
-// Étape 4 — Dispatchers.Default : un CALCUL long sans bloquer l'écran
-        val btnCalculer = findViewById<Button>(R.id.btnCalculer)
-        val txtCalcul = findViewById<TextView>(R.id.txtCalcul)
-        btnCalculer.setOnClickListener {
-            txtCalcul.text = "Calcul en cours…"
-            btnCalculer.isEnabled = false
-            // launch démarre sur Dispatchers.Main
-            lifecycleScope.launch {
-                val resultat =
-                    compterPremiers(3000000)  // le calcul tourne ailleurs ; « +1 » répond toujours
-                btnCalculer.isEnabled = true
-                // NOUVEAU Thread.currentThread().name : le nom du thread qui exécute CETTE ligne
-                txtCalcul.text = resultat + "\nAffiché sur : " + Thread.currentThread().name
-            }
+        val button = ActionBarDrawerToggle(this, tiroir, barre, R.string.s19_ouvrir_tiroir, R.string.s19_fermer_tiroir)
+        tiroir.addDrawerListener(button)
+        button.syncState()
 
+        val navView = findViewById<NavigationView>(R.id.navView)
+        val txt = findViewById<TextView>(R.id.txt)
+        navView.setNavigationItemSelectedListener {item ->
+            txt.text = "Vous avez choisit : " + item.title
+            tiroir.closeDrawer(GravityCompat.START)
+            true
         }
-
-    }
-}
-
-suspend  fun compterPremiers(max: Int): String {
-    return withContext(Dispatchers.Default){
-        var nb = 0
-        for (n in 2..max) {
-            // n est premier s'il n'a aucun diviseur d entre 2 et la racine de n
-            var premier = true
-            var d = 2
-            while (d * d <= n && premier) {
-                if (n % d == 0) {
-                    premier = false
-                }
-                d = d + 1
-            }
-            if (premier) {
-                nb = nb + 1
-            }
-        }
-        "Nombres premiers jusqu'à " + max + " : " + nb + "\nCalculé sur : " + Thread.currentThread().name
-    }
-}
+    }}
