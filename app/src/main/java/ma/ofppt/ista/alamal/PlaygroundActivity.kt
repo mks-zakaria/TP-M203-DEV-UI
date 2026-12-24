@@ -38,42 +38,41 @@ class PlaygroundActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playground)
 
-        val btnCharger = findViewById<Button>(R.id.btnCharger)
-        val txtPostes = findViewById<TextView>(R.id.txtPostes)
-        val chargement  = findViewById<View>(R.id.chargement)
+        val btnCalculer = findViewById<Button>(R.id.btnCalculer)
+        val txtCalcul = findViewById<TextView>(R.id.txtCalcul)
 
-        val txtChargement = findViewById<TextView>(R.id.txtChargement)
-        val btnCompteur = findViewById<Button>(R.id.btnCompteur)
-        val txtCompteur = findViewById<TextView>(R.id.txtCompteur)
-
-        var clicks = 0
-        btnCompteur.setOnClickListener {
-            clicks +=1
-            txtCompteur.text = "Clics : $clicks"
-        }
-
-
-        btnCharger.setOnClickListener {
-            chargement.visibility = View.VISIBLE
-            txtChargement.text = "Chargement en cours !!"
-            btnCharger.isEnabled = false
+        btnCalculer.setOnClickListener {
+            txtCalcul.text = "Calcul en cours. Thread : ${Thread.currentThread().name}"
+            btnCalculer.isEnabled = false
             lifecycleScope.launch {
-                val postes = chargerPostes()
-                chargement.visibility = View.GONE
-                txtChargement.text = "Chargement terminee !!"
-                btnCharger.isEnabled = true
-                txtPostes.text = postes
+            val res = compterPremiers(30000000)
+            btnCalculer.isEnabled = true
+            txtCalcul.text = "resultat : $res. Thread : ${Thread.currentThread().name}"
             }
 
-
         }
+
     }
 }
 
-suspend fun chargerPostes():String{
-    return withContext(Dispatchers.IO) {
-        delay(5000)
-        "Poste 01\nPoste 02\nPoste 03\nPoste 04\nPoste 05\nPoste 06"
+suspend fun compterPremiers(max: Int): String {
+
+    return withContext(Dispatchers.Default) {
+        var nb = 0
+        for (n in 2..max) {
+            // n est premier s'il n'a aucun diviseur d entre 2 et la racine de n
+            var premier = true
+            var d = 2
+            while (d * d <= n && premier) {
+                if (n % d == 0) {
+                    premier = false
+                }
+                d = d + 1
+            }
+            if (premier) {
+                nb = nb + 1
+            }
+        }
+        "Nombres premiers jusqu'à " + max + " : " + nb + "\nCalculé sur : " + Thread.currentThread().name
     }
 }
-

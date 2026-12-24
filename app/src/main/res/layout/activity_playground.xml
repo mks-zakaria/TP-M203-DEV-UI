@@ -9,64 +9,20 @@
     android:orientation="vertical"
     android:padding="20dp"
     tools:context=".PlaygroundActivity">
-
     <Button
-        android:id="@+id/btnCharger"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="Charger les postes" />
-
-    <com.google.android.material.progressindicator.LinearProgressIndicator
-        android:id="@+id/chargement"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:indeterminate="true"
-        android:layout_marginVertical="10dp"
-        android:paddingVertical="10dp"
-        android:visibility="gone"
-         />
-    <TextView
-        android:id="@+id/txtChargement"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textSize="20sp"
-        android:textColor="@color/s19_vert_ofppt"/>
-
-
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp">
-
-        <TextView
-            android:id="@+id/txtPostes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:text="Aucun poste chargé"
-            android:textSize="20sp" />
-    </com.google.android.material.card.MaterialCardView>
-    <LinearLayout
+        android:id="@+id/btnCalculer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:text="Compter les nombres premiers" />
 
-        <Button
-            android:id="@+id/btnCompteur"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="+1" />
+    <TextView
+        android:id="@+id/txtCalcul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Aucun calcul"
+        android:textSize="18sp" />
 
-        <TextView
-            android:id="@+id/txtCompteur"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="Clics : 0"
-            android:textSize="20sp" />
-    </LinearLayout>
 
 </LinearLayout>
