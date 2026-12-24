@@ -27,15 +27,7 @@ class PlaygroundActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playground)
-        val layout  = findViewById<LinearLayout>(R.id.services_amal)
-        val services  = mutableListOf<String>()
-        for (i in 1 .. 1000)
-            services.add("Service $i")
 
-        for (s in services){
-            val btn = MaterialButton(this)
-            btn.text = s
-            layout.addView(btn)
-        }
+
     }
 }
