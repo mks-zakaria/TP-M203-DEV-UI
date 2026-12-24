@@ -9,18 +9,28 @@
     android:orientation="vertical"
     android:padding="20dp"
     tools:context=".PlaygroundActivity">
+ <com.google.android.material.appbar.MaterialToolbar
+     android:id="@+id/barre"
+     android:layout_width="match_parent"
+     android:layout_height="wrap_content"
+    android:background="?attr/colorPrimary"
+     app:titleTextColor="?attr/colorOnPrimary"
+     app:menu="@menu/s15_menu_barre"/>
 
     <TextView
-        style="@style/s13_TitreTarifs"
-        android:text="Nos Tarifs"/>
-    <TextView
-        style="@style/s13_TarifTexte"
-        android:text="Internet: 5DH"/>
-    <TextView
-        style="@style/s13_TarifTexte"
-        android:text="Impression: 3DH"/>
-    <TextView
-        style="@style/s13_TarifTexte"
-        android:text="Scanner: 2DH"/>
+        android:id="@+id/page"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="page: Acceil"
+        android:textSize="26dp"
+        />
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navBas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/s15_menu_bas"/>
 
 </LinearLayout>

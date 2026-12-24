@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_accueil"
+        android:icon="@drawable/s15_ic_accueil"
+        android:title="Accueil" />
+    <item
+        android:id="@+id/nav_postes"
+        android:icon="@drawable/s15_ic_poste"
+        android:title="Postes" />
+    <item
+        android:id="@+id/nav_jeux"
+        android:icon="@drawable/s15_ic_jeux"
+        android:title="Jeux" />
+    <item
+        android:id="@+id/nav_alertes"
+        android:icon="@drawable/s15_ic_notifications"
+        android:title="Alertes" />
+</menu>

@@ -17,6 +17,8 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 
 // MODE COURS (Playground) : écran VIDE pour tester en direct les exemples montrés en cours.
@@ -26,8 +28,23 @@ class PlaygroundActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setTheme(R.style.s15_Theme_AlAmalS15_SansBarre)
         setContentView(R.layout.activity_playground)
 
+        val barre = findViewById<MaterialToolbar>(R.id.barre)
+        val txt = findViewById<TextView>(R.id.page)
+        val navBas = findViewById<BottomNavigationView>(R.id.navBas)
+
+        barre.setOnMenuItemClickListener {
+            element ->
+            txt.text = "Action: " + element.title
+            true
+        }
+        navBas.setOnItemSelectedListener {
+            element ->
+            txt.text = "Page: " + element.title
+            true
+        }
 
     }
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_recherche"
+        android:icon="@drawable/s15_ic_recherche"
+        android:title="Rechercher"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_tarifs"
+        android:title="Tarifs"
+        app:showAsAction="never" />
+</menu>
