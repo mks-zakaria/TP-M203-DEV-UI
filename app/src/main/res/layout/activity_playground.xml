@@ -9,20 +9,16 @@
     android:orientation="vertical"
     android:padding="20dp"
     tools:context=".PlaygroundActivity">
-    <Button
-        android:id="@+id/btnCalculer"
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/onglets"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Compter les nombres premiers" />
-
-    <TextView
-        android:id="@+id/txtCalcul"
+        />
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pages"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Aucun calcul"
-        android:textSize="18sp" />
-
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
 
 </LinearLayout>

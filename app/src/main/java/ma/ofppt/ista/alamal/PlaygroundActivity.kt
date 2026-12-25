@@ -15,13 +15,19 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.adapter.FragmentStateAdapter
+import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.progressindicator.LinearProgressIndicator
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -34,45 +40,36 @@ class PlaygroundActivity : AppCompatActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        setTheme(R.style.s15_Theme_AlAmalS15_SansBarre)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playground)
+        val onglets = findViewById<TabLayout>(R.id.onglets)
+        val pages = findViewById<ViewPager2>(R.id.pages)
+        pages.adapter = PagesAdapter(this)
 
-        val btnCalculer = findViewById<Button>(R.id.btnCalculer)
-        val txtCalcul = findViewById<TextView>(R.id.txtCalcul)
-
-        btnCalculer.setOnClickListener {
-            txtCalcul.text = "Calcul en cours. Thread : ${Thread.currentThread().name}"
-            btnCalculer.isEnabled = false
-            lifecycleScope.launch {
-            val res = compterPremiers(30000000)
-            btnCalculer.isEnabled = true
-            txtCalcul.text = "resultat : $res. Thread : ${Thread.currentThread().name}"
-            }
-
-        }
-
+        TabLayoutMediator(onglets, pages){ tab, position ->
+            if (position == 0)
+                tab.text = "Accueil"
+            else if (position == 1)
+                tab.text = "Historique"
+            else if(position == 2)
+            tab.text = "parametres"
+        }.attach()
     }
 }
 
-suspend fun compterPremiers(max: Int): String {
+class AcceilFragment: Fragment(R.layout.s08_fragment_accueil)
+class HistoriqueFragment: Fragment(R.layout.s08_fragment_historique)
+class ParametresFragment: Fragment(R.layout.s08_fragment_parametres)
 
-    return withContext(Dispatchers.Default) {
-        var nb = 0
-        for (n in 2..max) {
-            // n est premier s'il n'a aucun diviseur d entre 2 et la racine de n
-            var premier = true
-            var d = 2
-            while (d * d <= n && premier) {
-                if (n % d == 0) {
-                    premier = false
-                }
-                d = d + 1
-            }
-            if (premier) {
-                nb = nb + 1
-            }
-        }
-        "Nombres premiers jusqu'à " + max + " : " + nb + "\nCalculé sur : " + Thread.currentThread().name
+class PagesAdapter(activite: FragmentActivity): FragmentStateAdapter(activite) {
+    override fun createFragment(position: Int): Fragment {
+        if (position == 0)
+            return AcceilFragment()
+        else if (position == 1)
+            return HistoriqueFragment()
+        return ParametresFragment()
+    }
+    override fun getItemCount(): Int {
+        return 3
     }
 }
