@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Étape 2 — le nouvel écran ENTRE par la droite (100%p = toute la largeur) -->
+<!-- NOUVEAU translate : animation de DÉPLACEMENT (fichier de res/anim) -->
+<!-- fromXDelta → toXDelta : décalage X au départ → à l'arrivée ; 0 = sa place -->
+<!-- %p = pourcentage du PARENT (l'écran) ; sans p : % de la vue elle-même -->
+<!-- duration="600" : durée en millisecondes -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="600"
+    android:fromXDelta="100%p"
+    android:toXDelta="0" />

@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<<<<<<< Updated upstream
 <!-- En-tête du tiroir (app:headerLayout de la NavigationView) -->
+=======
+>>>>>>> Stashed changes
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="180dp"

@@ -44,6 +44,7 @@
 
             <!-- (le bloc intent-filter MAIN / LAUNCHER se colle ici) -->
         </activity>
+<<<<<<< Updated upstream
         <activity
             android:name=".DetailPosteActivity"
             android:label="Détail du poste" />
@@ -51,7 +52,12 @@
 
 
 
+=======
+>>>>>>> Stashed changes
 
+
+        <activity android:name=".SalleActivity"
+            android:label="Salle de jeux"/>
 
         <!-- ═════════════ TP : un écran vide par écran à réaliser (tp/sNN) ═════════════ -->
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Étape 2 — au retour, l'accueil revient par la gauche -->
+<!-- NOUVEAU -100%p : décalé d'une largeur d'écran vers la GAUCHE (négatif = gauche) -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="600"
+    android:fromXDelta="-100%p"
+    android:toXDelta="0" />

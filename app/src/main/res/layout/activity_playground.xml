@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+<<<<<<< Updated upstream
     android:padding="24dp">
 
     <androidx.drawerlayout.widget.DrawerLayout
@@ -39,4 +40,9 @@
             app:headerLayout="@layout/s19_nav_entete"
             app:menu="@menu/s19_menu_tiroir" />
     </androidx.drawerlayout.widget.DrawerLayout>
+=======
+    android:padding="20dp"
+    android:gravity="center"
+    tools:context=".PlaygroundActivity">
+>>>>>>> Stashed changes
 </LinearLayout>
