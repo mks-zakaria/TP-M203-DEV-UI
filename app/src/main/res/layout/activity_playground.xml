@@ -8,17 +8,13 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="20dp"
+    android:gravity="center"
     tools:context=".PlaygroundActivity">
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/onglets"
+    <Button
+        android:id="@+id/btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        />
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/pages"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"/>
-
+        android:layout_marginTop="24dp"
+        android:text="Ouvrir la salle de jeux"/>
 </LinearLayout>
